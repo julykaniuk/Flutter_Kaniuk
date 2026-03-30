@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../components/app_header.dart';
 import '../components/app_footer.dart';
+import '../components/mobile_bottom_nav.dart';
+
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
 
@@ -8,30 +10,60 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFADCD4),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
-            const AppHeader(), 
-            const SizedBox(height: 69),
-            Center(
-              child: Container(
-                width: 1200,
-                child: const Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(width: 200, child: _ContentsSidebar()),
-                    SizedBox(width: 40),
-                    Expanded(child: _ArticleContent()),
-                  ],
+      bottomNavigationBar: LayoutBuilder(
+        builder: (context, constraints) {
+          final bool isMobile = MediaQuery.of(context).size.width < 600;
+          return isMobile ? const MobileBottomNav() : const SizedBox.shrink();
+        },
+      ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final bool isMobile = constraints.maxWidth < 600;
+
+          if (isMobile) {
+            return const _MobileDetailPage();
+          }
+
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                const SizedBox(height: 20),
+                const AppHeader(),
+                const SizedBox(height: 69),
+                Center(
+                  child: SizedBox(
+                    width: 1200,
+                    child: const Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(width: 200, child: _ContentsSidebar()),
+                        SizedBox(width: 40),
+                        Expanded(child: _ArticleContent()),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 74),
+                const AppFooter(),
+              ],
             ),
-            
-            const SizedBox(height: 74),
-            const AppFooter(),
-          ],
-        ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _MobileDetailPage extends StatelessWidget {
+  const _MobileDetailPage();
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [_ArticleContentMobile()],
       ),
     );
   }
@@ -86,10 +118,10 @@ class _ArticleContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return const Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-       const Text(
+        Text(
           "... Goddes",
           style: TextStyle(
             fontFamily: "Mirza",
@@ -97,9 +129,8 @@ class _ArticleContent extends StatelessWidget {
             color: Color(0xFF6D3C52),
           ),
         ),
-        const SizedBox(height: 4),
-
-        const Text(
+        SizedBox(height: 4),
+        Text(
           "NAME",
           style: TextStyle(
             fontFamily: "Mirza",
@@ -108,42 +139,136 @@ class _ArticleContent extends StatelessWidget {
             color: Color(0xFF1A0C19),
           ),
         ),
-        const SizedBox(height: 24),
-       ClipRRect(
-          borderRadius: BorderRadius.circular(58),
-          child: Image.asset(
-            "assets/images/articleImage.png",
-            width: double.infinity,
-            height: 501,
-            fit: BoxFit.cover,
-          ),
-        ),
-        const SizedBox(height: 50),
-        const _SectionBlock(
+        SizedBox(height: 24),
+        _ArticleImageDesktop(),
+        SizedBox(height: 50),
+        _SectionBlock(
           title: "Overview",
-          text:"text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
         ),
-        const SizedBox(height: 18),
-        const _SectionBlock(
+        SizedBox(height: 18),
+        _SectionBlock(
           title: "Attributes",
-         text: "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text "
-         ),
-        const SizedBox(height: 18),
-        const _SectionBlock(
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+        SizedBox(height: 18),
+        _SectionBlock(
           title: "Family",
-          text: "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text "
-          ),
-        const SizedBox(height: 18),
-        const _SectionBlock(
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+        SizedBox(height: 18),
+        _SectionBlock(
           title: "Mythology",
-          text: "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text "
-          ),
-        const SizedBox(height: 18),
-        const _SectionBlock(
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+        SizedBox(height: 18),
+        _SectionBlock(
           title: "POP Culture",
-          text: "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text "
-          ),
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
       ],
+    );
+  }
+}
+
+class _ArticleContentMobile extends StatelessWidget {
+  const _ArticleContentMobile();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "... Goddes",
+          style: TextStyle(
+            fontFamily: "Mirza",
+            fontSize: 24,
+            color: Color(0xFF6D3C52),
+          ),
+        ),
+        SizedBox(height: 2),
+        Text(
+          "NAME",
+          style: TextStyle(
+            fontFamily: "Mirza",
+            fontSize: 36,
+            height: 0.95,
+            color: Color(0xFF1A0C19),
+          ),
+        ),
+        SizedBox(height: 6),
+        _ArticleImageMobile(),
+        SizedBox(height: 24),
+        _SectionBlockMobile(
+          title: "Overview",
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+        SizedBox(height: 20),
+        _SectionBlockMobile(
+          title: "Attributes",
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+        SizedBox(height: 20),
+        _SectionBlockMobile(
+          title: "Family",
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+        SizedBox(height: 20),
+        _SectionBlockMobile(
+          title: "Mythology",
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+        SizedBox(height: 20),
+        _SectionBlockMobile(
+          title: "POP Culture",
+          text:
+              "text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text text ",
+        ),
+      ],
+    );
+  }
+}
+
+class _ArticleImageDesktop extends StatelessWidget {
+  const _ArticleImageDesktop();
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(58),
+      child: Image.asset(
+        "assets/images/articleImage.png",
+        width: double.infinity,
+        height: 501,
+        fit: BoxFit.cover,
+      ),
+    );
+  }
+}
+
+class _ArticleImageMobile extends StatelessWidget {
+  const _ArticleImageMobile();
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(36),
+      child: Image.asset(
+        "assets/images/articleImage.png",
+        width: double.infinity,
+        height: 185,
+        fit: BoxFit.cover,
+      ),
     );
   }
 }
@@ -175,6 +300,42 @@ class _SectionBlock extends StatelessWidget {
             color: Color(0xFF000000),
           ),
           textAlign: TextAlign.justify,
+        ),
+      ],
+    );
+  }
+}
+
+class _SectionBlockMobile extends StatelessWidget {
+  final String title;
+  final String text;
+
+  const _SectionBlockMobile({required this.title, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontFamily: "Mirza",
+            fontSize: 20,
+            height: 1,
+            color: Color(0xFF1A0C19),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          text,
+          style: const TextStyle(
+            fontFamily: "Alice",
+            fontSize: 12,
+            height: 1.25,
+            color: Color(0xFF000000),
+          ),
+          textAlign: TextAlign.left,
         ),
       ],
     );

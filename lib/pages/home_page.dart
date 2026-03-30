@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../components/app_header.dart';
 import '../components/app_footer.dart';
 import '../components/mythology_card.dart';
+import '../components/mobile_bottom_nav.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -10,31 +11,51 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF3DDD7),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const AppHeader(),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildHeroSection(),
-                  const SizedBox(height: 116),
-                  _buildCardsSection(),
-                  const SizedBox(height: 116),
-                  _buildInfoSection(),
-                  const SizedBox(height: 142),
-                  _buildQuoteSection(),
-                  const SizedBox(height: 50),
-                  _buildBottomLinks(),
-                  const SizedBox(height: 100),
-                ],
-              ),
+      bottomNavigationBar: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = MediaQuery.of(context).size.width;
+          final isMobile = width < 600;
+          return isMobile ? const MobileBottomNav() : const SizedBox.shrink();
+        },
+      ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final bool isMobile = constraints.maxWidth < 600;
+
+          if (isMobile) {
+            return const _MobileHomePage();
+          }
+
+          return SingleChildScrollView(
+            child: Column(
+              children: [
+                const AppHeader(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 28,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildHeroSection(),
+                      const SizedBox(height: 116),
+                      _buildCardsSection(),
+                      const SizedBox(height: 116),
+                      _buildInfoSection(),
+                      const SizedBox(height: 142),
+                      _buildQuoteSection(),
+                      const SizedBox(height: 50),
+                      _buildBottomLinks(),
+                      const SizedBox(height: 100),
+                    ],
+                  ),
+                ),
+                const AppFooter(),
+              ],
             ),
-            const AppFooter(),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -197,7 +218,7 @@ class HomePage extends StatelessWidget {
           "\"It is not enough to acquire knowledge; it must be applied. It\n"
           "is not enough to merely wish; one must act.\"\n"
           "– Johann Wolfgang von Goethe",
-          style: TextStyle(
+          style: const TextStyle(
             fontFamily: "Mirza",
             fontSize: 40,
             color: Color(0xFF1A0C19),
@@ -207,7 +228,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-Widget _buildBottomLinks() {
+  Widget _buildBottomLinks() {
     return Column(
       children: [
         const Divider(color: Color(0xFF775D68), thickness: 3),
@@ -222,6 +243,232 @@ Widget _buildBottomLinks() {
         ),
         const SizedBox(height: 40),
         const Divider(color: Color(0xFF775D68), thickness: 3),
+      ],
+    );
+  }
+}
+
+class _MobileHomePage extends StatelessWidget {
+  const _MobileHomePage();
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildMobileHeroSection(), 
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildMobileCardsSection(),
+                const SizedBox(height: 14),
+                _buildMobileInfoSection(),
+                const SizedBox(height: 25),
+                _buildMobileQuoteSection(),
+                const SizedBox(height: 14),
+                _buildMobileBottomLinks(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileHeroSection() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(0),
+      child: Stack(
+        alignment: Alignment.centerLeft,
+        children: [
+          SizedBox(
+            width: double.infinity,
+            height: 309,
+            child: Image.asset(
+              "assets/images/mobile_home_backround.png",
+              fit: BoxFit.cover,
+            ),
+          ),
+         
+          const Padding(
+            padding: EdgeInsets.only(left: 18, right: 120),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Asian\nEncyclopedia of\nMythology",
+                  style: TextStyle(
+                    fontFamily: "Mirza",
+                    fontSize: 24,
+                    height: 1.05,
+                    color: Color(0xFF1A0C19),
+                  ),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  "Everything you can imagine\nis real.",
+                  style: TextStyle(
+                    fontFamily: "Alice",
+                    fontSize: 12,
+                    height: 1.15,
+                    color: Color(0xFF1A0C19),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileCardsSection() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          SizedBox(
+            width: 183,
+            child: MythologyCard(
+              title: "Japan\nMythology",
+              imagePath: "assets/images/Japan_mythology_item.png",
+              onTap: () {},
+            ),
+          ),
+          const SizedBox(width: 10),
+          SizedBox(
+            width: 183,
+            child: MythologyCard(
+              title: "Chinese\nMythology",
+              imagePath: "assets/images/Chinese_mythology_item.png",
+              onTap: () {},
+            ),
+          ),
+          const SizedBox(width: 10),
+          SizedBox(
+            width: 183,
+            child: MythologyCard(
+              title: "Korean\nMythology",
+              imagePath: "assets/images/Korea_mythology_item.png",
+              onTap: () {},
+            ),
+          ),
+          SizedBox(
+            width: 183,
+            child: MythologyCard(
+              title: "Thailand\nMythology",
+              imagePath: "assets/images/Thailand_Mythology_item.png",
+              onTap: () {},
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileInfoSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          "A Rich Cultural Heritage",
+          style: TextStyle(
+            fontFamily: "Mirza",
+            fontSize: 26,
+            height: 1,
+            color: Color(0xFF1A0C19),
+          ),
+        ),
+        const SizedBox(height: 14),
+        const Text(
+          "Asian mythology encompasses a vast collection of legends, beliefs, and traditions spanning diverse cultures such as Chinese, Japanese, Indian, and Southeast Asian. These myths are deeply intertwined with the history, religion, and philosophies of each region, shaping local customs and worldviews. Featuring a variety of gods, spirits, and mythical creatures, Asian mythology explores themes of creation, the struggle between good and evil, and the connection between humans and nature. These stories not only reflect the values and aspirations of different societies but also continue to inspire art, literature, and spiritual practices today.",
+          style: TextStyle(
+            fontFamily: "Alice",
+            fontSize: 12,
+            height: 1.25,
+            color: Color(0xFF1A0C19),
+          ),
+        ),
+        const SizedBox(height: 17),
+        SizedBox(
+          width: double.infinity,
+          height: 30,
+          child: ElevatedButton(
+            onPressed: () {},
+            style: ElevatedButton.styleFrom(
+              elevation: 0,
+              backgroundColor: const Color(0xFF4B2137),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(34),
+              ),
+            ),
+            child: const Text(
+              "View",
+              style: TextStyle(
+                fontFamily: "Alice",
+                fontSize: 16,
+                color: Color(0xFFFADCD4),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMobileQuoteSection() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0x80775D68),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: const Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "❝",
+            style: TextStyle(fontSize: 34, color: Color(0xFFFADCD4), height: 1),
+          ),
+          SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              "\"It is not enough to acquire knowledge; it must be applied. It is not enough to merely wish; one must act.\"\n– Johann Wolfgang von Goethe",
+              style: TextStyle(
+                fontFamily: "Mirza",
+                fontSize: 12,
+                height: 1.2,
+                color: Color(0xFF1A0C19),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMobileBottomLinks() {
+    return Column(
+      children: [
+        const Divider(color: Color(0xFF775D68), thickness: 1),
+        const SizedBox(height: 15),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            BottomLinkItemMobile(title: "About us", onTap: () {}),
+            BottomLinkItemMobile(title: "FAQ", onTap: () {}),
+            BottomLinkItemMobile(title: "Contact", onTap: () {}),
+          ],
+        ),
+        const SizedBox(height: 20),
+        const Divider(color: Color(0xFF775D68), thickness: 1),
       ],
     );
   }
@@ -259,6 +506,47 @@ class BottomLinkItem extends StatelessWidget {
             style: const TextStyle(
               fontFamily: "Mirza",
               fontSize: 64,
+              color: Color(0xFF1A0C19),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class BottomLinkItemMobile extends StatelessWidget {
+  final String title;
+  final VoidCallback? onTap;
+
+  const BottomLinkItemMobile({super.key, required this.title, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onTap ?? () {},
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.zero,
+        overlayColor: Colors.transparent,
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      child: Column(
+        children: [
+          const Text(
+            "Read more",
+            style: TextStyle(
+              fontFamily: "Alice",
+              fontSize: 12,
+              color: Color(0xFF1A0C19),
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            title,
+            style: const TextStyle(
+              fontFamily: "Mirza",
+              fontSize: 20,
               color: Color(0xFF1A0C19),
             ),
           ),

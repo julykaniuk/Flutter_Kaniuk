@@ -14,60 +14,74 @@ class MythologyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final bool isMobile = screenWidth < 600;
+
     return Container(
-      width: 512,
-      height: 292,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+      width: isMobile ? 165 : 511,
+      height: isMobile ? 93 : 292,
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 5 : 18,
+        vertical: isMobile ? 5 : 15,
+      ),
       decoration: BoxDecoration(
         color: const Color(0x80775D68),
-        borderRadius: BorderRadius.circular(36),
+        borderRadius: BorderRadius.circular(isMobile ? 20 : 36),
       ),
       child: Row(
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(36),
+            borderRadius: BorderRadius.circular(isMobile ? 16 : 36),
             child: Image.asset(
               imagePath,
-              width: 196,
-              height: 262,
+              width: isMobile ? 63 : 196,
+              height: isMobile ? 84 : 262,
+              fit: BoxFit.cover,
             ),
           ),
-          const SizedBox(width: 24),
+
+          SizedBox(width: isMobile ? 10 : 24),
+
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: EdgeInsets.symmetric(vertical: isMobile ? 4 : 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
+                    maxLines: isMobile ? 2 : null,
+                    overflow: isMobile ? TextOverflow.ellipsis : null,
+                    style: TextStyle(
                       fontFamily: "Mirza",
-                      fontSize: 48,
-                      color: Color(0xFF1A0C19),
+                      fontSize: isMobile ? 16 : 48,
+                      color: const Color(0xFF1A0C19),
                     ),
                   ),
+
                   const Spacer(),
+
                   SizedBox(
-                    width: 161,
-                    height: 78,
+                    width: isMobile ? 47 : 161,
+                    height: isMobile ? 23 : 78,
                     child: OutlinedButton(
                       onPressed: onTap,
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(
-                          color: Color(0xFFFADCD4),
-                          width: 2,
+                        padding: EdgeInsets.zero,
+                        side: BorderSide(
+                          color: const Color(0xFFFADCD4),
+                          width: isMobile ? 1.5 : 2,
                         ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(100),
                         ),
                       ),
-                      child: const Text(
+                      child: Text(
                         "View →",
                         style: TextStyle(
                           fontFamily: "Alice",
-                          fontSize: 32,
-                          color: Color(0xFFFADCD4),
+                          fontSize: isMobile ? 12 : 32,
+                          color: const Color(0xFFFADCD4),
                         ),
                       ),
                     ),

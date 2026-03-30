@@ -14,23 +14,31 @@ class CustomActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isMobile = MediaQuery.of(context).size.width < 600;
+
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(34),
+      borderRadius: BorderRadius.circular(isMobile ? 20 : 34),
       child: Container(
-        height: 76,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+        width: double.infinity,
+        height: isMobile ? 44 : 76,
+        padding: EdgeInsets.symmetric(
+          vertical: isMobile ? 15 : 16,
+          horizontal: isMobile ? 12 : 16,
+        ),
         decoration: BoxDecoration(
           color: isPrimary ? const Color(0xFF4B2137) : const Color(0xBF775D68),
-          borderRadius: BorderRadius.circular(34),
+          borderRadius: BorderRadius.circular(isMobile ? 34 : 34),
         ),
         child: Center(
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 36,
+              fontSize: isMobile ? 16 : 36,
               fontFamily: "Mirza",
-              color: isPrimary ? const Color(0xFFFADCD4) : const Color(0xFFFAD4D4),
+              color: isPrimary
+                  ? const Color(0xFFFADCD4)
+                  : const Color(0xFFFAD4D4),
             ),
           ),
         ),

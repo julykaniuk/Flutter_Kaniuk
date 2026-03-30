@@ -11,6 +11,7 @@ class LoginPage extends StatelessWidget {
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool isDesktop = constraints.maxWidth >= 900;
+          final bool isMobile = constraints.maxWidth < 600;
 
           if (isDesktop) {
             return Row(
@@ -23,7 +24,7 @@ class LoginPage extends StatelessWidget {
                       child: SingleChildScrollView(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 575),
-                          child: const _LoginForm(),
+                          child: const _LoginForm(isMobile: false),
                         ),
                       ),
                     ),
@@ -43,9 +44,11 @@ class LoginPage extends StatelessWidget {
             );
           }
 
-          return SingleChildScrollView(
-            padding: EdgeInsets.zero,
-            child: const _LoginForm(),
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              child: _LoginForm(isMobile: isMobile),
+            ),
           );
         },
       ),
@@ -54,32 +57,48 @@ class LoginPage extends StatelessWidget {
 }
 
 class _LoginForm extends StatelessWidget {
-  const _LoginForm();
+  final bool isMobile;
+
+  const _LoginForm({required this.isMobile});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        if (isMobile) ...[
+          const SizedBox(height: 24),
+          Center(
+            child: Image.asset(
+              'assets/images/Logo.png',
+              width: 179,
+              fit: BoxFit.contain,
+            ),
+          ),
+          const SizedBox(height: 32),
+        ],
+
+        Text(
           'Hello! Welcome back',
           style: TextStyle(
-            fontSize: 64,
-            height: 0.05,
+            fontSize: isMobile ? 36 : 64,
+            height: isMobile ? 1.1 : 0.05,
             fontFamily: "Mirza",
-            color: Color(0xFF1A0C19),
+            color: const Color(0xFF1A0C19),
           ),
         ),
-        const SizedBox(height: 14),
-        Row(
-          mainAxisSize: MainAxisSize.min,
+
+        SizedBox(height: isMobile ? 8 : 14),
+
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const Text(
+            Text(
               "Dont Have an account? ",
               style: TextStyle(
-                fontSize: 36,
+                fontSize: isMobile ? 24 : 36,
                 fontFamily: "Alice",
-                color: Color(0xFF1A0C19),
+                color: const Color(0xFF1A0C19),
               ),
             ),
             TextButton(
@@ -90,22 +109,26 @@ class _LoginForm extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 overlayColor: Colors.transparent,
               ),
-              child: const Text(
+              child: Text(
                 "Create",
                 style: TextStyle(
-                  fontSize: 36,
+                  fontSize: isMobile ? 24 : 36,
                   fontFamily: "Alice",
-                  color: Color(0xFF6D3C52),
+                  color: const Color(0xFF6D3C52),
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 54),
+
+        SizedBox(height: isMobile ? 50 : 54),
+
         const CustomTextField(labelText: "Username"),
-        const SizedBox(height: 30),
+        SizedBox(height: isMobile ? 25 : 30),
         const CustomTextField(labelText: "Password", isObscure: true),
-        const SizedBox(height: 20),
+
+        SizedBox(height: isMobile ? 15 : 20),
+
         Align(
           alignment: Alignment.centerRight,
           child: TextButton(
@@ -114,20 +137,22 @@ class _LoginForm extends StatelessWidget {
               padding: EdgeInsets.zero,
               overlayColor: Colors.transparent,
             ),
-            child: const Text(
+            child: Text(
               "Reset Password",
               style: TextStyle(
-                fontSize: 24,
+                fontSize: isMobile ? 16 : 24,
                 fontFamily: "Alice",
-                color: Color(0xFF6D3C52),
+                color: const Color(0xFF6D3C52),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 20),
+
+        SizedBox(height: isMobile ? 29 : 20),
+
         SizedBox(
           width: double.infinity,
-          height: 59,
+          height: isMobile ? 32 : 59,
           child: ElevatedButton(
             onPressed: () {},
             style: ElevatedButton.styleFrom(
@@ -137,30 +162,32 @@ class _LoginForm extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
               ),
             ),
-            child: const Text(
+            child: Text(
               "Create",
               style: TextStyle(
-                fontSize: 24,
+                fontSize: isMobile ? 16 : 24,
                 fontFamily: "Alice",
                 color: const Color(0xFFFADCD4),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 16),
+
+        SizedBox(height: isMobile ? 36 : 16),
+
         Row(
           children: [
             Expanded(
               child: Container(height: 1, color: const Color(0xFF6D3C52)),
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 14),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               child: Text(
                 "or",
                 style: TextStyle(
-                  fontSize: 26,
+                  fontSize: isMobile ? 18 : 26,
                   fontFamily: "Alice",
-                  color: Color(0xFF6D3C52),
+                  color: const Color(0xFF6D3C52),
                 ),
               ),
             ),
@@ -169,23 +196,28 @@ class _LoginForm extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 41),
+
+        SizedBox(height: isMobile ? 21 : 41),
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SocialButton(
               imagePath: 'assets/images/googleIcon.png',
               onTap: () {},
+              isMobile: isMobile,
             ),
-            const SizedBox(width: 70),
+            SizedBox(width: isMobile ? 78 : 70),
             SocialButton(
               imagePath: 'assets/images/facebookIcon.png',
               onTap: () {},
+              isMobile: isMobile,
             ),
-            const SizedBox(width: 70),
+            SizedBox(width: isMobile ? 78 : 70),
             SocialButton(
               imagePath: 'assets/images/appleIcon.png',
               onTap: () {},
+              isMobile: isMobile,
             ),
           ],
         ),
@@ -197,8 +229,14 @@ class _LoginForm extends StatelessWidget {
 class SocialButton extends StatefulWidget {
   final String imagePath;
   final VoidCallback onTap;
+  final bool isMobile;
 
-  const SocialButton({super.key, required this.imagePath, required this.onTap});
+  const SocialButton({
+    super.key,
+    required this.imagePath,
+    required this.onTap,
+    required this.isMobile,
+  });
 
   @override
   State<SocialButton> createState() => _SocialButtonState();
@@ -209,6 +247,9 @@ class _SocialButtonState extends State<SocialButton> {
 
   @override
   Widget build(BuildContext context) {
+    final double size = widget.isMobile ? 60 : 80;
+    final double iconSize = widget.isMobile ? 30 : 48;
+
     return MouseRegion(
       onEnter: (_) => setState(() => isHovered = true),
       onExit: (_) => setState(() => isHovered = false),
@@ -216,19 +257,19 @@ class _SocialButtonState extends State<SocialButton> {
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          width: 80,
-          height: 80,
+          width: size,
+          height: size,
           decoration: BoxDecoration(
             color: isHovered
                 ? const Color(0xFF6D3C52)
                 : const Color(0xFFF8F5F4),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(widget.isMobile ? 20 : 20),
           ),
           child: Center(
             child: Image.asset(
               widget.imagePath,
-              width: 48,
-              height: 48,
+              width: iconSize,
+              height: iconSize,
               fit: BoxFit.contain,
             ),
           ),

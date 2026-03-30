@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
-  // final TextEditingController controller;
   final String labelText;
   final bool isObscure;
   final String? initialText;
 
   const CustomTextField({
     Key? key,
-    // required this.controller,
     required this.labelText,
     this.isObscure = false,
     this.initialText,
@@ -16,30 +14,41 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-      // if (initialText != null && initialText!.isNotEmpty) {
-    //   controller.text = initialText!;
-    // }
+    final screenWidth = MediaQuery.of(context).size.width;
+    final bool isMobile = screenWidth < 600;
+
     return TextField(
-        // controller: controller,
       obscureText: isObscure,
-      style: const TextStyle(
-        color: Color(0xFF6D3C52),
-        fontSize: 24,
+      style: TextStyle(
+        color: const Color(0xFF6D3C52),
+        fontSize: isMobile ? 16 : 24,
         fontFamily: "Alice",
       ),
       decoration: InputDecoration(
         hintText: labelText,
-        hintStyle: const TextStyle(
-          color: Color(0xFF6D3C52),
-          fontSize: 24,
+        hintStyle: TextStyle(
+          color: const Color(0xFF6D3C52),
+          fontSize: isMobile ? 16 : 24,
         ),
+
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: isMobile ? 14 : 18,
+          vertical: isMobile ? 12 : 16,
+        ),
+
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF4B2137), width: 3),
+          borderRadius: BorderRadius.circular(isMobile ? 17 : 18),
+          borderSide: BorderSide(
+            color: const Color(0xFF4B2137),
+            width: isMobile ? 2 : 3,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF4B2137), width: 3),
+          borderRadius: BorderRadius.circular(isMobile ? 17 : 18),
+          borderSide: BorderSide(
+            color: const Color(0xFF4B2137),
+            width: isMobile ? 2 : 3,
+          ),
         ),
       ),
     );

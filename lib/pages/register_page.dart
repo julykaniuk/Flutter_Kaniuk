@@ -7,10 +7,11 @@ class RegisterPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF3DBD3),
+      backgroundColor: const Color(0xFFFADCD4),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool isDesktop = constraints.maxWidth >= 900;
+          final bool isMobile = constraints.maxWidth < 600;
 
           if (isDesktop) {
             return Row(
@@ -33,20 +34,20 @@ class RegisterPage extends StatelessWidget {
                       child: SingleChildScrollView(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 575),
-                          child: const _LoginForm(),
+                          child: const _RegisterForm(isMobile: false),
                         ),
                       ),
                     ),
                   ),
                 ),
-                
               ],
             );
           }
 
           return SafeArea(
             child: SingleChildScrollView(
-              child: const _LoginForm(),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              child: _RegisterForm(isMobile: isMobile),
             ),
           );
         },
@@ -55,33 +56,50 @@ class RegisterPage extends StatelessWidget {
   }
 }
 
-class _LoginForm extends StatelessWidget {
-  const _LoginForm();
+class _RegisterForm extends StatelessWidget {
+  final bool isMobile;
+
+  const _RegisterForm({required this.isMobile});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        if (isMobile) ...[
+          const SizedBox(height: 24),
+          Center(
+            child: Image.asset(
+              'assets/images/Logo.png',
+              width: 180,
+              height: 53,
+              fit: BoxFit.contain,
+            ),
+          ),
+          const SizedBox(height: 32),
+        ],
+
+        Text(
           'Create account',
           style: TextStyle(
-            fontSize: 64,
+            fontSize: isMobile ? 36 : 64,
             fontFamily: "Mirza",
-            height: 0.5,
-            color: Color(0xFF1A0C19),
+            height: isMobile ? 1.1 : 0.5,
+            color: const Color(0xFF1A0C19),
           ),
         ),
-        const SizedBox(height: 14),
-         Row(
-          mainAxisSize: MainAxisSize.min,
+
+        SizedBox(height: isMobile ? 8 : 14),
+
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const Text(
+            Text(
               "Already have an account? ",
               style: TextStyle(
-                fontSize: 36,
+                fontSize: isMobile ? 24 : 36,
                 fontFamily: "Alice",
-                color: Color(0xFF1A0C19),
+                color: const Color(0xFF1A0C19),
               ),
             ),
             TextButton(
@@ -92,42 +110,48 @@ class _LoginForm extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 overlayColor: Colors.transparent,
               ),
-              child: const Text(
+              child: Text(
                 "Log in",
                 style: TextStyle(
-                  fontSize: 36,
+                  fontSize: isMobile ? 24 : 36,
                   fontFamily: "Alice",
-                  color: Color(0xFF6D3C52),
+                  color: const Color(0xFF6D3C52),
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 45),
+
+        SizedBox(height: isMobile ? 25 : 45),
+
         const CustomTextField(labelText: "Username"),
-        const SizedBox(height: 30),
+        SizedBox(height: isMobile ? 25 : 30),
+
         const CustomTextField(labelText: "Email address"),
-        const SizedBox(height: 30),
+        SizedBox(height: isMobile ? 25 : 30),
+
         const CustomTextField(labelText: "Password", isObscure: true),
-        const SizedBox(height: 30),
+        SizedBox(height: isMobile ? 25 : 30),
+
         const CustomTextField(labelText: "Confirm Password", isObscure: true),
-        const SizedBox(height: 47),
+        SizedBox(height: isMobile ? 55 : 47),
+
         SizedBox(
           width: double.infinity,
-          height: 59,
+          height: isMobile ? 32 : 59,
           child: ElevatedButton(
             onPressed: () {},
             style: ElevatedButton.styleFrom(
               elevation: 0,
               backgroundColor: const Color(0xFF6D3C52),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(54),
+                borderRadius: BorderRadius.circular(isMobile ? 54 : 54),
               ),
             ),
-            child: const Text(
+            child: Text(
               "Log in",
               style: TextStyle(
-                fontSize: 24,
+                fontSize: isMobile ? 16 : 24,
                 fontFamily: "Alice",
                 color: const Color(0xFFFADCD4),
               ),
@@ -138,4 +162,3 @@ class _LoginForm extends StatelessWidget {
     );
   }
 }
-

@@ -6,21 +6,28 @@ class LoadingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        color: const Color(0xFFFADCD4),
-        child: Center(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final bool isMobile = constraints.maxWidth < 600;
+
+          final double logoWidth = isMobile ? 197 : 326;
+          final double logoHeight = isMobile ? 46 : 74;
+
+          return Container(
+            width: double.infinity,
+            height: double.infinity,
+            color: const Color(0xFFFADCD4),
+            child: Center(
+              child: Image.asset(
                 'assets/images/Logo.png',
-                width: 326,
-                height: 74,
+                width: logoWidth,
+                height: logoHeight,
+                fit: BoxFit.contain,
                 colorBlendMode: BlendMode.srcATop,
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

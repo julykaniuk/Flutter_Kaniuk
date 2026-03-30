@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../Components/text_field.dart';
 import '../Components/custom_action_button.dart';
+import '../components/mobile_bottom_nav.dart';
 
 class EditUserPage extends StatefulWidget {
   const EditUserPage({super.key});
@@ -12,79 +13,125 @@ class EditUserPage extends StatefulWidget {
 class _EditUserPageState extends State<EditUserPage> {
   @override
   Widget build(BuildContext context) {
+    final bool isMobile = MediaQuery.of(context).size.width < 600;
+
     final content = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
+      padding: EdgeInsets.symmetric(
+        vertical: isMobile ? 8 : 8,
+        horizontal: isMobile ? 24 : 24,
+      ),
       child: Column(
         children: [
+          SizedBox(height: isMobile ? 8 : 16),
+
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: Alignment.center,
             child: Text(
               "Update user info",
               style: TextStyle(
                 fontFamily: "Mirza",
-                fontSize: 64,
-                color: Color(0xFF1A0C19),
+                fontSize: isMobile ? 36 : 64,
+                color: const Color(0xFF1A0C19),
               ),
             ),
           ),
-          const SizedBox(height: 20),
-          Container(
-            width: 214,
-            height: 214,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
-              image: const DecorationImage(
-                image: AssetImage('assets/images/userPhoto.png'),
-                fit: BoxFit.cover,
+
+          SizedBox(height: isMobile ? 31 : 20),
+
+          Stack(
+            children: [
+              Container(
+                width: isMobile ? 160 : 214,
+                height: isMobile ? 160 : 214,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: const DecorationImage(
+                    image: AssetImage('assets/images/userPhoto.png'),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                 child: Center(
+                  child: Icon(
+                    Icons.camera_alt,
+                    color: Colors.white70,
+                    size: 60,
+                  ),
+                ),
               ),
-            ),
-            child: Center(
-              child: Icon(Icons.camera_alt, color: Colors.white70, size: 60),
-            ),
+              Positioned(
+                right: isMobile ? 2 : 6,
+                bottom: isMobile ? 2 : 6,
+                child: Container(
+                  width: isMobile ? 30 : 42,
+                  height: isMobile ? 30 : 42,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF7A4E65),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.edit,
+                    color: const Color(0xFFFADCD4),
+                    size: isMobile ? 16 : 22,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 55),
+
+          SizedBox(height: isMobile ? 45 : 55),
+
           const CustomTextField(
             labelText: "Username",
             initialText: "Enter your name",
           ),
-          const SizedBox(height: 30),
+
+          SizedBox(height: isMobile ? 28 : 30),
+
           const CustomTextField(
-            labelText: "Email address",
-            initialText: "Enter your email",
+            labelText: "Password",
+            initialText: "Enter your password",
+            isObscure: true,
           ),
-          const SizedBox(height: 30),
+
+          SizedBox(height: isMobile ? 54 : 30),
+
           CustomActionButton(
             label: "Update info",
             isPrimary: true,
             onTap: () {},
           ),
-          const SizedBox(height: 57),
+
+          SizedBox(height: isMobile ? 30 : 57),
         ],
       ),
     );
 
     return Scaffold(
+      backgroundColor: const Color(0xFFFADCD4),
+      bottomNavigationBar: isMobile
+          ? const MobileBottomNav(currentIndex: 2)
+          : null,
       appBar: AppBar(
         backgroundColor: const Color(0xFFFADCD4),
         elevation: 0,
         automaticallyImplyLeading: false,
-        title: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 62,
-              height: 62,
+        titleSpacing: 0,
+        title: Padding(
+          padding: EdgeInsets.only(left: isMobile ? 12 : 0),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: SizedBox(
+              width: isMobile ? 40 : 62,
+              height: isMobile ? 40 : 62,
               child: IconButton(
+                padding: EdgeInsets.zero,
                 icon: Image.asset('assets/images/back-button.png'),
-                onPressed: () {
-                  Navigator.pop(context);
-                },
+                onPressed: null,
               ),
             ),
-          ],
+          ),
         ),
       ),
-      backgroundColor: const Color(0xFFFADCD4),
       body: SingleChildScrollView(child: content),
     );
   }
