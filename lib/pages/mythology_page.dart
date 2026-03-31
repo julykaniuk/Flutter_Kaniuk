@@ -8,77 +8,99 @@ class MythologyPage extends StatelessWidget {
   const MythologyPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFADCD4),
-      bottomNavigationBar: LayoutBuilder(
-        builder: (context, constraints) {
-          final bool isMobile = MediaQuery.of(context).size.width < 600;
-          return isMobile ? const MobileBottomNav() : const SizedBox.shrink();
-        },
-      ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final bool isMobile = constraints.maxWidth < 600;
+Widget build(BuildContext context) {
+  return LayoutBuilder(
+    builder: (context, constraints) {
+      final bool isMobile = constraints.maxWidth < 600;
 
-          if (isMobile) {
-            return const _MobileInfoPage();
-          }
-
-          return SingleChildScrollView(
-            child: Column(
-              children: [
-                Stack(
+      return Scaffold(
+        backgroundColor: const Color(0xFFFADCD4),
+        appBar: isMobile
+            ? AppBar(
+                backgroundColor: const Color(0xFFFADCD4),
+                elevation: 0,
+                automaticallyImplyLeading: false,
+                titleSpacing: 0,
+                scrolledUnderElevation: 0,
+                title: Padding(
+                  padding: const EdgeInsets.only(left: 12),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: IconButton(
+                        padding: EdgeInsets.zero,
+                        icon: Image.asset('assets/images/back-button.png'),
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : null,
+        body: isMobile
+            ? const _MobileInfoPage()
+            : SingleChildScrollView(
+                child: Column(
                   children: [
-                    Column(
+                    Stack(
                       children: [
-                        SizedBox(
-                          height: 528,
-                          width: double.infinity,
-                          child: Image.asset(
-                            "assets/images/backroundInfo.png",
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        Container(
-                          width: double.infinity,
-                          color: const Color(0xFFFADCD4),
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 1200),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const SizedBox(height: 78),
-                                  _buildTopSection(),
-                                  const SizedBox(height: 26),
-                                  _buildMainText(),
-                                  const SizedBox(height: 56),
-                                  _buildCardsSection(),
-                                  const SizedBox(height: 152),
-                                ],
+                        Column(
+                          children: [
+                            SizedBox(
+                              height: 528,
+                              width: double.infinity,
+                              child: Image.asset(
+                                "assets/images/backroundInfo.png",
+                                fit: BoxFit.cover,
                               ),
                             ),
+                            Container(
+                              width: double.infinity,
+                              color: const Color(0xFFFADCD4),
+                              child: Center(
+                                child: ConstrainedBox(
+                                  constraints:
+                                      const BoxConstraints(maxWidth: 1200),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const SizedBox(height: 78),
+                                      _buildTopSection(),
+                                      const SizedBox(height: 26),
+                                      _buildMainText(),
+                                      const SizedBox(height: 56),
+                                      _buildCardsSection(context),
+                                      const SizedBox(height: 152),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const Positioned(
+                          top: 24,
+                          left: 0,
+                          right: 0,
+                          child: AppHeader(
+                            backgroundColor: Color(0x99E7D3CD),
                           ),
                         ),
                       ],
                     ),
-                    const Positioned(
-                      top: 24,
-                      left: 0,
-                      right: 0,
-                      child: AppHeader(backgroundColor: Color(0x99E7D3CD)),
-                    ),
+                    const AppFooter(),
                   ],
                 ),
-                const AppFooter(),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
+              ),
+      );
+    },
+  );
+}
 
   Widget _buildTopSection() {
     return Row(
@@ -144,7 +166,7 @@ class MythologyPage extends StatelessWidget {
     );
   }
 
-  Widget _buildCardsSection() {
+  Widget _buildCardsSection(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 40.0;
@@ -157,33 +179,40 @@ class MythologyPage extends StatelessWidget {
             SizedBox(
               width: cardWidth,
               child: MythologyCard(
-                title: "Japan\nMythology",
-                imagePath: "assets/images/Japan_mythology_item.png",
-                onTap: () {},
+                title: "Goddess\nName",
+                imagePath: "assets/images/Goddes.png",
+                onTap: () {
+                  Navigator.pushNamed(context, '/detail');                },
+              ),
+            ),
+            SizedBox(
+              width: cardWidth,
+             child: MythologyCard(
+                title: "Goddess\nName",
+                imagePath: "assets/images/Goddes.png",
+                onTap: () {
+                  Navigator.pushNamed(context, '/detail');
+                },
               ),
             ),
             SizedBox(
               width: cardWidth,
               child: MythologyCard(
-                title: "Chinese\nMythology",
-                imagePath: "assets/images/Chinese_mythology_item.png",
-                onTap: () {},
+                title: "Goddess\nName",
+                imagePath: "assets/images/Goddes.png",
+                onTap: () {
+                  Navigator.pushNamed(context, '/detail');
+                },
               ),
             ),
             SizedBox(
               width: cardWidth,
               child: MythologyCard(
-                title: "Korea\nMythology",
-                imagePath: "assets/images/Korea_mythology_item.png",
-                onTap: () {},
-              ),
-            ),
-            SizedBox(
-              width: cardWidth,
-              child: MythologyCard(
-                title: "Thailand\nMythology",
-                imagePath: "assets/images/Thailand_mythology_item.png",
-                onTap: () {},
+                title: "Goddess\nName",
+                imagePath: "assets/images/Goddes.png",
+                onTap: () {
+                  Navigator.pushNamed(context, '/detail');
+                },
               ),
             ),
           ],
@@ -212,7 +241,7 @@ class _MobileInfoPage extends StatelessWidget {
                 const SizedBox(height: 25),
                 _buildMobileMainText(),
                 const SizedBox(height: 17),
-                _buildMobileCardsSection(),
+                _buildMobileCardsSection(context),
               ],
             ),
           ),
@@ -239,7 +268,7 @@ class _MobileInfoPage extends StatelessWidget {
         Expanded(
           flex: 4,
           child: Text(
-            "Asian\nMythology",
+            "Korean\nMythology",
             style: TextStyle(
               fontFamily: "Mirza",
               fontSize: 30,
@@ -290,32 +319,43 @@ class _MobileInfoPage extends StatelessWidget {
     );
   }
 
-  Widget _buildMobileCardsSection() {
-    return Wrap(
-      spacing: 12,
-      runSpacing: 12,
+    Widget _buildMobileCardsSection(BuildContext context) {
+    return GridView.count(
+      crossAxisCount: 2,
+      crossAxisSpacing: 10,
+      mainAxisSpacing: 10,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      childAspectRatio: 183 / 110,
       children: [
         MythologyCard(
           title: "Goddess\nName",
           imagePath: "assets/images/Goddes.png",
-          onTap: () {},
+          onTap: () {
+            Navigator.pushNamed(context, '/detail');
+          },
         ),
         MythologyCard(
           title: "Goddess\nName",
           imagePath: "assets/images/Goddes.png",
-          onTap: () {},
+          onTap: () {
+            Navigator.pushNamed(context, '/detail');
+          },
         ),
         MythologyCard(
           title: "Goddess\nName",
           imagePath: "assets/images/Goddes.png",
-          onTap: () {},
+          onTap: () {
+            Navigator.pushNamed(context, '/detail');
+          },
         ),
-        MythologyCard(
+       MythologyCard(
           title: "Goddess\nName",
           imagePath: "assets/images/Goddes.png",
-          onTap: () {},
-        ),
-      ],
+          onTap: () {
+            Navigator.pushNamed(context, '/detail');
+          },
+        ),],
     );
   }
 }

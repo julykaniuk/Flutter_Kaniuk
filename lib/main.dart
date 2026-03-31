@@ -19,20 +19,24 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Nirvana',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
         useMaterial3: true,
       ),
-      //     home: const LoadingScreen(),
-      //     home: const LoginPage(),
-      //     home: const RegisterPage(),
-      //      home: const HomePage(),
-      //      home: const DetailPage(),
-      //      home: const InfoPage(),
-      //     home: const MythologyPage(),
-      //     home: const ProfilePage(),
-      //      home: const EditUserPage(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const LoadingScreen(),
+        '/login': (context) => const LoginPage(),
+        '/register': (context) => const RegisterPage(),
+        '/home': (context) => const HomePage(),
+        '/info': (context) => const InfoPage(),
+        '/mythology': (context) => const MythologyPage(),
+        '/detail': (context) => const DetailPage(),
+        '/editUser': (context) => const EditUserPage(),
+        '/profile': (context) => const ProfilePage(),
+
+      },
     );
   }
 }

@@ -4,19 +4,31 @@ import '../components/app_footer.dart';
 import '../components/mythology_card.dart';
 import '../components/mobile_bottom_nav.dart';
 
-class InfoPage extends StatelessWidget {
+class InfoPage extends StatefulWidget {
   const InfoPage({super.key});
 
+  @override
+  _InfoPageState createState() => _InfoPageState();
+}
+
+class _InfoPageState extends State<InfoPage> {
+   final PageController _pageController = PageController();
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFADCD4),
-      bottomNavigationBar: LayoutBuilder(
-        builder: (context, constraints) {
-          final bool isMobile = MediaQuery.of(context).size.width < 600;
-          return isMobile ? const MobileBottomNav() : const SizedBox.shrink();
-        },
-      ),
+
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool isMobile = constraints.maxWidth < 600;
@@ -54,7 +66,7 @@ class InfoPage extends StatelessWidget {
                                   const SizedBox(height: 26),
                                   _buildMainText(),
                                   const SizedBox(height: 56),
-                                  _buildCardsSection(),
+                                  _buildCardsSection(context),
                                   const SizedBox(height: 152),
                                 ],
                               ),
@@ -144,7 +156,7 @@ class InfoPage extends StatelessWidget {
     );
   }
 
-  Widget _buildCardsSection() {
+  Widget _buildCardsSection(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 40.0;
@@ -159,7 +171,9 @@ class InfoPage extends StatelessWidget {
               child: MythologyCard(
                 title: "Japan\nMythology",
                 imagePath: "assets/images/Japan_mythology_item.png",
-                onTap: () {},
+                onTap: () {
+                  Navigator.pushNamed(context, '/mythology');
+                },
               ),
             ),
             SizedBox(
@@ -167,7 +181,9 @@ class InfoPage extends StatelessWidget {
               child: MythologyCard(
                 title: "Chinese\nMythology",
                 imagePath: "assets/images/Chinese_mythology_item.png",
-                onTap: () {},
+                onTap: () {
+                  Navigator.pushNamed(context, '/mythology');
+                },
               ),
             ),
             SizedBox(
@@ -175,7 +191,9 @@ class InfoPage extends StatelessWidget {
               child: MythologyCard(
                 title: "Korea\nMythology",
                 imagePath: "assets/images/Korea_mythology_item.png",
-                onTap: () {},
+                onTap: () {
+                  Navigator.pushNamed(context, '/mythology');
+                },
               ),
             ),
             SizedBox(
@@ -183,7 +201,9 @@ class InfoPage extends StatelessWidget {
               child: MythologyCard(
                 title: "Thailand\nMythology",
                 imagePath: "assets/images/Thailand_mythology_item.png",
-                onTap: () {},
+                onTap: () {
+                  Navigator.pushNamed(context, '/mythology');
+                },
               ),
             ),
           ],
@@ -212,7 +232,7 @@ class _MobileInfoPage extends StatelessWidget {
                 const SizedBox(height: 25),
                 _buildMobileMainText(),
                 const SizedBox(height: 17),
-                _buildMobileCardsSection(),
+                _buildMobileCardsSection(context),
               ],
             ),
           ),
@@ -289,32 +309,44 @@ class _MobileInfoPage extends StatelessWidget {
     );
   }
 
-  Widget _buildMobileCardsSection() {
-    return Wrap(
-      spacing: 12,
-      runSpacing: 12,
-      children: [
-        MythologyCard(
-          title: "Japan\nMythology",
-          imagePath: "assets/images/Japan_mythology_item.png",
-          onTap: () {},
-        ),
-        MythologyCard(
-          title: "Chinese\nMythology",
-          imagePath: "assets/images/Chinese_mythology_item.png",
-          onTap: () {},
-        ),
-        MythologyCard(
-          title: "Korea\nMythology",
-          imagePath: "assets/images/Korea_mythology_item.png",
-          onTap: () {},
-        ),
-        MythologyCard(
-          title: "Thailand\nMythology",
-          imagePath: "assets/images/Thailand_mythology_item.png",
-          onTap: () {},
-        ),
-      ],
-    );
-  }
+   Widget _buildMobileCardsSection(BuildContext context) {
+  return GridView.count(
+    crossAxisCount: 2,
+    crossAxisSpacing: 10,
+    mainAxisSpacing: 10,
+    shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    childAspectRatio: 183 / 110,
+    children: [
+      MythologyCard(
+        title: "Japan\nMythology",
+        imagePath: "assets/images/Japan_mythology_item.png",
+        onTap: () {
+          Navigator.pushNamed(context, '/mythology');
+        },
+      ),
+      MythologyCard(
+        title: "Chinese\nMythology",
+        imagePath: "assets/images/Chinese_mythology_item.png",
+        onTap: () {
+          Navigator.pushNamed(context, '/mythology');
+        },
+      ),
+      MythologyCard(
+        title: "Korean\nMythology",
+        imagePath: "assets/images/Korea_mythology_item.png",
+        onTap: () {
+          Navigator.pushNamed(context, '/mythology');
+        },
+      ),
+      MythologyCard(
+        title: "Thailand\nMythology",
+        imagePath: "assets/images/Thailand_Mythology_item.png",
+        onTap: () {
+          Navigator.pushNamed(context, '/mythology');
+        },
+      ),
+    ],
+  );
+}
 }

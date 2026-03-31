@@ -4,20 +4,32 @@ import '../components/app_footer.dart';
 import '../components/mythology_card.dart';
 import '../components/mobile_bottom_nav.dart';
 
-class HomePage extends StatelessWidget {
+
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+    final PageController _pageController = PageController();
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF3DDD7),
-      bottomNavigationBar: LayoutBuilder(
-        builder: (context, constraints) {
-          final width = MediaQuery.of(context).size.width;
-          final isMobile = width < 600;
-          return isMobile ? const MobileBottomNav() : const SizedBox.shrink();
-        },
-      ),
+      
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool isMobile = constraints.maxWidth < 600;
@@ -40,9 +52,9 @@ class HomePage extends StatelessWidget {
                     children: [
                       _buildHeroSection(),
                       const SizedBox(height: 116),
-                      _buildCardsSection(),
+                     _buildCardsSection(context),
                       const SizedBox(height: 116),
-                      _buildInfoSection(),
+                      _buildInfoSection(context),
                       const SizedBox(height: 142),
                       _buildQuoteSection(),
                       const SizedBox(height: 50),
@@ -116,7 +128,7 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildCardsSection() {
+  Widget _buildCardsSection(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -124,32 +136,40 @@ class HomePage extends StatelessWidget {
           MythologyCard(
             title: "Japan\nMythology",
             imagePath: "assets/images/Japan_mythology_item.png",
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, '/mythology');
+            },
           ),
           const SizedBox(width: 25),
           MythologyCard(
             title: "Chinese\nMythology",
             imagePath: "assets/images/Chinese_mythology_item.png",
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, '/mythology');
+            },
           ),
           const SizedBox(width: 25),
           MythologyCard(
             title: "Korean\nMythology",
             imagePath: "assets/images/Korea_mythology_item.png",
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, '/mythology');
+            },
           ),
           const SizedBox(width: 25),
           MythologyCard(
             title: "Thailand\nMythology",
             imagePath: "assets/images/Thailand_mythology_item.png",
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, '/mythology');
+            },
           ),
         ],
       ),
     );
   }
 
-  Widget _buildInfoSection() {
+  Widget _buildInfoSection(BuildContext context) {
     return Center(
       child: SizedBox(
         width: 1200,
@@ -186,7 +206,9 @@ class HomePage extends StatelessWidget {
                 width: 566,
                 height: 105,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                     Navigator.pushNamed(context, '/info');
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF4B2137),
                     shape: RoundedRectangleBorder(
@@ -265,9 +287,9 @@ class _MobileHomePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildMobileCardsSection(),
+                _buildMobileCardsSection(context),
                 const SizedBox(height: 14),
-                _buildMobileInfoSection(),
+                _buildMobileInfoSection(context),
                 const SizedBox(height: 25),
                 _buildMobileQuoteSection(),
                 const SizedBox(height: 14),
@@ -328,7 +350,7 @@ class _MobileHomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildMobileCardsSection() {
+  Widget _buildMobileCardsSection(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -338,7 +360,9 @@ class _MobileHomePage extends StatelessWidget {
             child: MythologyCard(
               title: "Japan\nMythology",
               imagePath: "assets/images/Japan_mythology_item.png",
-              onTap: () {},
+              onTap: () {
+                Navigator.pushNamed(context, '/mythology');
+              },
             ),
           ),
           const SizedBox(width: 10),
@@ -347,7 +371,9 @@ class _MobileHomePage extends StatelessWidget {
             child: MythologyCard(
               title: "Chinese\nMythology",
               imagePath: "assets/images/Chinese_mythology_item.png",
-              onTap: () {},
+              onTap: () {
+                Navigator.pushNamed(context, '/mythology');
+              },
             ),
           ),
           const SizedBox(width: 10),
@@ -356,15 +382,20 @@ class _MobileHomePage extends StatelessWidget {
             child: MythologyCard(
               title: "Korean\nMythology",
               imagePath: "assets/images/Korea_mythology_item.png",
-              onTap: () {},
+              onTap: () {
+                Navigator.pushNamed(context, '/mythology');
+              },
             ),
           ),
+          const SizedBox(width: 10),
           SizedBox(
             width: 183,
             child: MythologyCard(
               title: "Thailand\nMythology",
               imagePath: "assets/images/Thailand_Mythology_item.png",
-              onTap: () {},
+              onTap: () {
+                Navigator.pushNamed(context, '/mythology');
+              },
             ),
           ),
         ],
@@ -372,7 +403,7 @@ class _MobileHomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildMobileInfoSection() {
+  Widget _buildMobileInfoSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -400,7 +431,9 @@ class _MobileHomePage extends StatelessWidget {
           width: double.infinity,
           height: 30,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+                MobileNavigationPage.changeTab(context, 1);
+            },
             style: ElevatedButton.styleFrom(
               elevation: 0,
               backgroundColor: const Color(0xFF4B2137),

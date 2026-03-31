@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../Components/text_field.dart';
 import '../Components/custom_action_button.dart';
-import '../components/mobile_bottom_nav.dart';
 
 class EditUserPage extends StatefulWidget {
   const EditUserPage({super.key});
@@ -11,6 +10,16 @@ class EditUserPage extends StatefulWidget {
 }
 
 class _EditUserPageState extends State<EditUserPage> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool isMobile = MediaQuery.of(context).size.width < 600;
@@ -108,9 +117,7 @@ class _EditUserPageState extends State<EditUserPage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFFADCD4),
-      bottomNavigationBar: isMobile
-          ? const MobileBottomNav(currentIndex: 2)
-          : null,
+      
       appBar: AppBar(
         backgroundColor: const Color(0xFFFADCD4),
         elevation: 0,
@@ -126,7 +133,9 @@ class _EditUserPageState extends State<EditUserPage> {
               child: IconButton(
                 padding: EdgeInsets.zero,
                 icon: Image.asset('assets/images/back-button.png'),
-                onPressed: null,
+                onPressed: () {
+                  Navigator.pop(context);
+                },
               ),
             ),
           ),

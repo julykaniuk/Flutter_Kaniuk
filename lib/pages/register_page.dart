@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../components/text_field.dart';
-
+import '../components/mobile_bottom_nav.dart';
 class RegisterPage extends StatelessWidget {
   const RegisterPage({super.key});
 
@@ -91,37 +91,36 @@ class _RegisterForm extends StatelessWidget {
 
         SizedBox(height: isMobile ? 8 : 14),
 
-        Wrap(
+         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(
-              "Already have an account? ",
-              style: TextStyle(
-                fontSize: isMobile ? 24 : 36,
-                fontFamily: "Alice",
-                color: const Color(0xFF1A0C19),
-              ),
-            ),
             TextButton(
-              onPressed: () {},
-              style: TextButton.styleFrom(
-                padding: EdgeInsets.zero,
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                overlayColor: Colors.transparent,
-              ),
-              child: Text(
-                "Log in",
-                style: TextStyle(
-                  fontSize: isMobile ? 24 : 36,
-                  fontFamily: "Alice",
-                  color: const Color(0xFF6D3C52),
+              onPressed: () {
+                Navigator.pushNamed(context, '/login');
+              },
+              child: RichText(
+                text: TextSpan(
+                  text: "Already have an account? ",
+                  style: TextStyle(
+                    fontFamily: "Alice",
+                    color: const Color(0xFF1A0C19),
+                    fontSize: isMobile ? 24 : 36,
+                  ),
+                  children: <TextSpan>[
+                    TextSpan(
+                      text: "Login",
+                      style: TextStyle(
+                        fontFamily: "Alice",
+                        color: const Color(0xFF6D3C52),
+                        fontSize: isMobile ? 24 : 36,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ],
         ),
-
         SizedBox(height: isMobile ? 25 : 45),
 
         const CustomTextField(labelText: "Username"),
@@ -140,7 +139,15 @@ class _RegisterForm extends StatelessWidget {
           width: double.infinity,
           height: isMobile ? 32 : 59,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const MobileNavigationPage(),
+                ),
+                (Route<dynamic> route) => false,
+              );
+            },
             style: ElevatedButton.styleFrom(
               elevation: 0,
               backgroundColor: const Color(0xFF6D3C52),

@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import '../components/text_field.dart';
-
-class LoginPage extends StatelessWidget {
+import 'dart:io';
+import '../components/mobile_bottom_nav.dart';
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
+
+  @override
+  _LoginPageState createState() => _LoginPageState();
+}
+class _LoginPageState extends State<LoginPage> {
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -93,34 +103,33 @@ class _LoginForm extends StatelessWidget {
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(
-              "Dont Have an account? ",
-              style: TextStyle(
-                fontSize: isMobile ? 24 : 36,
-                fontFamily: "Alice",
-                color: const Color(0xFF1A0C19),
-              ),
-            ),
             TextButton(
-              onPressed: () {},
-              style: TextButton.styleFrom(
-                padding: EdgeInsets.zero,
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                overlayColor: Colors.transparent,
-              ),
-              child: Text(
-                "Create",
-                style: TextStyle(
-                  fontSize: isMobile ? 24 : 36,
-                  fontFamily: "Alice",
-                  color: const Color(0xFF6D3C52),
+              onPressed: () {
+                Navigator.pushNamed(context, '/register');
+              },
+              child: RichText(
+                text: TextSpan(
+                  text: "Don't have an account? ",
+                  style: TextStyle(
+                    fontFamily: "Alice",
+                    color: const Color(0xFF1A0C19),
+                    fontSize: isMobile ? 24 : 36,
+                  ),
+                  children: <TextSpan>[
+                    TextSpan(
+                      text: "Create",
+                      style: TextStyle(
+                        fontFamily: "Alice",
+                        color: const Color(0xFF6D3C52),
+                        fontSize: isMobile ? 24 : 36,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ],
         ),
-
         SizedBox(height: isMobile ? 50 : 54),
 
         const CustomTextField(labelText: "Username"),
@@ -154,7 +163,15 @@ class _LoginForm extends StatelessWidget {
           width: double.infinity,
           height: isMobile ? 32 : 59,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const MobileNavigationPage(),
+                ),
+                (Route<dynamic> route) => false,
+              );
+            },
             style: ElevatedButton.styleFrom(
               elevation: 0,
               backgroundColor: const Color(0xFF6D3C52),
@@ -163,7 +180,7 @@ class _LoginForm extends StatelessWidget {
               ),
             ),
             child: Text(
-              "Create",
+              "Log in",
               style: TextStyle(
                 fontSize: isMobile ? 16 : 24,
                 fontFamily: "Alice",
@@ -207,13 +224,13 @@ class _LoginForm extends StatelessWidget {
               onTap: () {},
               isMobile: isMobile,
             ),
-            SizedBox(width: isMobile ? 78 : 70),
+            SizedBox(width: isMobile ? 70 : 70),
             SocialButton(
               imagePath: 'assets/images/facebookIcon.png',
               onTap: () {},
               isMobile: isMobile,
             ),
-            SizedBox(width: isMobile ? 78 : 70),
+            SizedBox(width: isMobile ? 70 : 70),
             SocialButton(
               imagePath: 'assets/images/appleIcon.png',
               onTap: () {},
@@ -256,7 +273,7 @@ class _SocialButtonState extends State<SocialButton> {
       child: GestureDetector(
         onTap: widget.onTap,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
+          duration: const Duration(milliseconds: 150),
           width: size,
           height: size,
           decoration: BoxDecoration(

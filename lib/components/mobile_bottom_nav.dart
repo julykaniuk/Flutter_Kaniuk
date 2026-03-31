@@ -1,4 +1,49 @@
 import 'package:flutter/material.dart';
+import '../pages/home_page.dart';
+import '../pages/info_page.dart';
+import '../pages/profile_page.dart';
+
+class MobileNavigationPage extends StatefulWidget {
+  const MobileNavigationPage({super.key});
+
+  static void changeTab(BuildContext context, int index) {
+    final state = context.findAncestorStateOfType<_MobileNavigationPageState>();
+    state?._onItemTapped(index);
+  }
+
+  @override
+  State<MobileNavigationPage> createState() => _MobileNavigationPageState();
+}
+
+class _MobileNavigationPageState extends State<MobileNavigationPage> {
+  int _selectedIndex = 0;
+
+  final List<Widget> _pages = const [HomePage(), InfoPage(), ProfilePage()];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isMobile = MediaQuery.of(context).size.width < 600;
+
+    return Scaffold(
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _pages,
+      ),
+      bottomNavigationBar: isMobile
+          ? MobileBottomNav(
+              currentIndex: _selectedIndex,
+              onTap: _onItemTapped,
+            )
+          : null,
+    );
+  }
+}
 
 class MobileBottomNav extends StatelessWidget {
   final int currentIndex;

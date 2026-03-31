@@ -13,6 +13,11 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final bool isMobile = MediaQuery.of(context).size.width < 600;
 
@@ -128,7 +133,9 @@ class _ProfilePageState extends State<ProfilePage> {
         _MobileProfileItem(
           iconPath: 'assets/images/mobile_edit_profile.png',
           label: "Edit Profile",
-          onTap: () {},
+          onTap: () {
+            Navigator.pushNamed(context, '/editUser');
+          },
         ),
         const SizedBox(height: 24),
         _MobileProfileItem(
@@ -146,7 +153,13 @@ class _ProfilePageState extends State<ProfilePage> {
         CustomActionButton(
           label: "Log out",
           isPrimary: true,
-          onTap: () async {},
+          onTap: () async {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              '/login',
+              (Route<dynamic> route) => false,
+            );
+          },
         ),
         const SizedBox(height: 10),
         CustomActionButton(
@@ -159,9 +172,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFFADCD4),
-      bottomNavigationBar: isMobile
-          ? const MobileBottomNav(currentIndex: 2)
-          : null,
       body: SafeArea(
         child: isMobile
             ? Padding(

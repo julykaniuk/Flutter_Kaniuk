@@ -1,55 +1,72 @@
 import 'package:flutter/material.dart';
 import '../components/app_header.dart';
 import '../components/app_footer.dart';
-import '../components/mobile_bottom_nav.dart';
 
 class DetailPage extends StatelessWidget {
   const DetailPage({super.key});
 
-  @override
+   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFFADCD4),
-      bottomNavigationBar: LayoutBuilder(
-        builder: (context, constraints) {
-          final bool isMobile = MediaQuery.of(context).size.width < 600;
-          return isMobile ? const MobileBottomNav() : const SizedBox.shrink();
-        },
-      ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final bool isMobile = constraints.maxWidth < 600;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final bool isMobile = constraints.maxWidth < 600;
 
-          if (isMobile) {
-            return const _MobileDetailPage();
-          }
-
-          return SingleChildScrollView(
-            child: Column(
-              children: [
-                const SizedBox(height: 20),
-                const AppHeader(),
-                const SizedBox(height: 69),
-                Center(
-                  child: SizedBox(
-                    width: 1200,
-                    child: const Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(width: 200, child: _ContentsSidebar()),
-                        SizedBox(width: 40),
-                        Expanded(child: _ArticleContent()),
-                      ],
+        return Scaffold(
+          backgroundColor: const Color(0xFFFADCD4),
+          appBar: isMobile
+              ? AppBar(
+                  backgroundColor: const Color(0xFFFADCD4),
+                  elevation: 0,
+                  automaticallyImplyLeading: false,
+                  titleSpacing: 0,
+                  scrolledUnderElevation: 0,
+                  title: Padding(
+                    padding: const EdgeInsets.only(left: 12),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          icon: Image.asset('assets/images/back-button.png'),
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                        ),
+                      ),
                     ),
                   ),
+                )
+              : null,
+          body: isMobile
+              ? const _MobileDetailPage()
+              : SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      const AppHeader(),
+                      const SizedBox(height: 69),
+                      Center(
+                        child: SizedBox(
+                          width: 1200,
+                          child: const Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(width: 200, child: _ContentsSidebar()),
+                              SizedBox(width: 40),
+                              Expanded(child: _ArticleContent()),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 74),
+                      const AppFooter(),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 74),
-                const AppFooter(),
-              ],
-            ),
-          );
-        },
-      ),
+        );
+      },
     );
   }
 }
